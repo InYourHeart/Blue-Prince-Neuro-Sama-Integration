@@ -13,7 +13,6 @@ namespace Blue_Prince_Neuro_Sama_Integration_Mod.src.Managers
 	{
 		public static string dartState = "";
 		public static string aPrev = "";
-		public static string ePrev = "";
 
 		public static bool isPlayingDarts = false;
 
@@ -77,18 +76,6 @@ namespace Blue_Prince_Neuro_Sama_Integration_Mod.src.Managers
 						break;
 				}
 			}
-
-			FsmState e = FsmUtil.GetActiveFsmState(GetExitFSM());
-			if (e != null && ePrev != e.name)
-			{
-				ePrev = e.name;
-				Melon<Core>.Logger.Msg("Exit - " + ePrev);
-			}
-		}
-
-		public static PlayMakerFSM GetExitFSM()
-		{
-			return FsmUtil.GetPlayMakerFSM("Darts - Exit Collider");
 		}
 
 		public static string GetCurrentStage()
@@ -302,6 +289,17 @@ namespace Blue_Prince_Neuro_Sama_Integration_Mod.src.Managers
 		public static void Exit()
 		{
 			isPlayingDarts = false;
+
+			PlayMakerFSM fsm = FsmUtil.GetPlayMakerFSM("Darts - Exit Collider");
+
+			if (FsmUtil.GetActiveFsmState(fsm).name == "Prestate")
+			{
+				fsm.SendEvent("hov");
+			}
+
+			fsm.SendEvent("click");
+
+			Melon<Core>.Logger.Msg("Exit Darboards");
 		}
 	}
 }

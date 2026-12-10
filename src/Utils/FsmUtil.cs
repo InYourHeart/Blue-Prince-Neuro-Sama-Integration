@@ -1,10 +1,8 @@
 ﻿using Il2Cpp;
 using Il2CppHutongGames.PlayMaker;
-using Il2CppHutongGames.PlayMaker.Actions;
 using Il2CppTMPro;
 using MelonLoader;
 using UnityEngine;
-using UnityEngine.InputSystem.HID;
 
 namespace Blue_Prince_Neuro_Sama_Integration_Mod.src.Utils
 {
@@ -75,7 +73,13 @@ namespace Blue_Prince_Neuro_Sama_Integration_Mod.src.Utils
 			SetTextMeshProText(GetChildGameObject(gameObject, childName), newText);
 		}
 
-        public static string GetFsmString(string gameObjectName, string variableName, string defaultResponse)
+		public static string GetFsmString(string gameObjectName, string variableName)
+		{
+			return GetFsmString(gameObjectName, variableName, "");
+		}
+
+
+		public static string GetFsmString(string gameObjectName, string variableName, string defaultResponse)
         {
             try
             {
