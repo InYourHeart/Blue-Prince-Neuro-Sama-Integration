@@ -177,7 +177,9 @@ namespace Blue_Prince_Neuro_Sama_Integration_Mod
 				{
 					GameObject parent = __instance.transform.parent.gameObject;
 
-					if (parent != null && parent.name.Equals("DOCUMENTS"))
+					if (parent == null) return;
+
+					if (parent.name.Equals("DOCUMENTS"))
 					{
 						DocumentManager.SetOpenPageContents(__instance);
 					}

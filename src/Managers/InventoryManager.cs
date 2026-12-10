@@ -1,10 +1,15 @@
 ﻿using Blue_Prince_Neuro_Sama_Integration_Mod.src.Utils;
+using HarmonyLib;
+using MelonLoader;
+using UnityEngine;
 
 namespace Blue_Prince_Neuro_Sama_Integration_Mod.src.Managers
 {
     public class InventoryManager
     {
-        public static string GetGold()
+		public static bool popUpOpen = false;
+
+		public static string GetGold()
         {
             return FsmUtil.GetTextMeshProText("Gold #","0");
         }
@@ -38,6 +43,26 @@ namespace Blue_Prince_Neuro_Sama_Integration_Mod.src.Managers
 				+ GetGems() + " gem(s) and " 
 				+ GetSteps() + " steps.\n";
         }
+
+		[HarmonyPatch(typeof(GameObject), "SetActive")]
+		class Patch_InventoryPopupsCheck
+		{
+			static void Postfix(GameObject __instance, bool value)
+			{
+				try
+				{
+					if (__instance.name.Contains("You "))
+					{
+						Melon<Core>.Logger.Msg(__instance.name);
+						popUpOpen = value;
+					}
+				}
+				catch (Exception)
+				{
+					return;
+				}
+			}
+		}
 
 		public static string GetItemByID(int id)
 		{
