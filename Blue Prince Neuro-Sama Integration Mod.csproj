@@ -353,6 +353,7 @@
 
 	<ItemGroup>
 		<Compile Include="src\Actions\ChooseFloorPlanAction.cs" />
+		<Compile Include="src\Actions\Commissary\BuyFromCommissaryAction.cs" />
 		<Compile Include="src\Actions\Darts\ChooseDartboardStageAnswerAction.cs" />
 		<Compile Include="src\Actions\Darts\ExitDartboardAction.cs" />
 		<Compile Include="src\Actions\Drafting Abilities\Misc\MiscAction.cs" />
@@ -374,12 +375,15 @@
 		<Compile Include="src\Actions\Drafting Abilities\Redraw\ClassAction.cs" />
 		<Compile Include="src\Actions\Drafting Abilities\Redraw\IvoryDiceAction.cs" />
 		<Compile Include="src\Managers\CoatCheckManager.cs" />
+		<Compile Include="src\Managers\CommissaryManager.cs" />
 		<Compile Include="src\Managers\DartsManager.cs" />
 		<Compile Include="src\Managers\DocumentManager.cs" />
 		<Compile Include="src\Managers\DraftManager.cs" />
 		<Compile Include="src\Core.cs" />
+		<Compile Include="src\Actions\Commissary\ExitCommissaryAction.cs" />
 		<Compile Include="src\Managers\GridFSMManager.cs" />
 		<Compile Include="src\Managers\InventoryManager.cs" />
+		<Compile Include="src\Models\Inventory\CommissaryItem.cs" />
 		<Compile Include="src\Models\Rooms\Door.cs" />
 		<Compile Include="src\Models\Rooms\DoorLayout.cs" />
 		<Compile Include="src\Models\Rooms\FloorPlan.cs" />

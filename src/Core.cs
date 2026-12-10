@@ -1,4 +1,5 @@
 ﻿using Blue_Prince_Neuro_Sama_Integration_Mod.src.Actions;
+using Blue_Prince_Neuro_Sama_Integration_Mod.src.Actions.Commissary;
 using Blue_Prince_Neuro_Sama_Integration_Mod.src.Actions.Darts;
 using Blue_Prince_Neuro_Sama_Integration_Mod.src.Managers;
 using Blue_Prince_Neuro_Sama_Integration_Mod.src.Utils;
@@ -23,6 +24,7 @@ namespace Blue_Prince_Neuro_Sama_Integration_Mod
         public volatile static string actionToTake = "";
 		public volatile static DraftingAbilityAction draftingAbilityToTake = null;
 		public volatile static int dartsAnswer = -1;
+		public volatile static int commissaryItem = -1;
 		public static string currentRoom = "None";
         public override void OnEarlyInitializeMelon()
         {
@@ -86,6 +88,13 @@ namespace Blue_Prince_Neuro_Sama_Integration_Mod
 					} else if (actionToTake.Contains(new ChooseDartboardStageAnswerAction().Name))
 					{
 						DartsManager.PickAnswer(dartsAnswer);
+					} else if (actionToTake == new ExitCommissaryAction().Name)
+					{
+						CommissaryManager.Exit();
+					}
+					else if (actionToTake == new BuyFromCommissaryAction().Name)
+					{
+						CommissaryManager.PickItem(commissaryItem);
 					}
 
 					actionToTake = "";
@@ -155,6 +164,7 @@ namespace Blue_Prince_Neuro_Sama_Integration_Mod
 					}
 
 					DartsManager.CheckState();
+					CommissaryManager.CheckState();
 				}
 				catch (Exception e)
 				{
